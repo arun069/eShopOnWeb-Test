@@ -16,15 +16,21 @@ public class OrderService : IOrderService
     private readonly IRepository<Basket> _basketRepository;
     private readonly IRepository<CatalogItem> _itemRepository;
 
+    private readonly OrderItemsReserverService _orderItemsReserverService;
+    private readonly OrderItemsReserverWIthServiceBus _orderItemsReserverWIthServiceBus;
     public OrderService(IRepository<Basket> basketRepository,
         IRepository<CatalogItem> itemRepository,
         IRepository<Order> orderRepository,
-        IUriComposer uriComposer)
+        IUriComposer uriComposer,
+        OrderItemsReserverService orderItemsReserverService,
+        OrderItemsReserverWIthServiceBus orderItemsReserverWIthServiceBus)
     {
         _orderRepository = orderRepository;
         _uriComposer = uriComposer;
         _basketRepository = basketRepository;
         _itemRepository = itemRepository;
+        _orderItemsReserverService = orderItemsReserverService;
+        _orderItemsReserverWIthServiceBus = orderItemsReserverWIthServiceBus;
     }
 
     public async Task CreateOrderAsync(int basketId, Address shippingAddress)
@@ -49,5 +55,30 @@ public class OrderService : IOrderService
         var order = new Order(basket.BuyerId, shippingAddress, items);
 
         await _orderRepository.AddAsync(order);
+
+        // Teporary implementation for practice
+        var payload = new List<OrderModel>();
+        foreach (var basketItem in order.OrderItems)
+        {
+            var oderItem = new OrderModel()
+            {
+                UserId = order.BuyerId,
+                ShippingAddress = order.ShipToAddress.ToAddressString(),
+                OrderId = order.Id,
+
+                ItemId = basketItem.Id,
+                ItemName = basketItem.ItemOrdered.ProductName,
+                Quantity = basketItem.Units,
+                Price = basketItem.UnitPrice,
+                Created = order.OrderDate.DateTime
+
+            };
+          await _orderItemsReserverWIthServiceBus.ReserveItemsAsync(oderItem);
+        }
+
+        //await _orderItemsReserverService.ReserveItemsAsync(payload);
+
+
+
     }
 }

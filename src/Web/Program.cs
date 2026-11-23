@@ -104,6 +104,17 @@ builder.Services.AddScoped<HttpClient>(s => new HttpClient
     BaseAddress = new Uri(baseUrlConfig!.WebBase)
 });
 
+// Add Practice Service
+// Register the OrderItemsReserverService with its HttpClient configuration
+builder.Services.AddHttpClient<OrderItemsReserverService>(client =>
+{
+    client.BaseAddress = new Uri("https://orders-h7cccwdbfwdxbjg7.centralindia-01.azurewebsites.net");
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
+});
+
+// register the OrderItemsReserverWIthServiceBus with its HttpClient configuration
+builder.Services.AddScoped<OrderItemsReserverWIthServiceBus>();
+
 // add blazor services
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddServerSideBlazor();
