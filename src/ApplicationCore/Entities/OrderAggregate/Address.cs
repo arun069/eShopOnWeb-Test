@@ -23,4 +23,9 @@ public class Address // ValueObject
         Country = country;
         ZipCode = zipcode;
     }
+
+    public string ToAddressString()
+    {
+        return string.Format("{0}, {1}, {2} {3}  ZipCode - {4}", Street, City, State, Country, ZipCode);
+    }
 }

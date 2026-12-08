@@ -11,7 +11,7 @@ public class OrderItemsReserverWIthServiceBus
     {
         ArgumentNullException.ThrowIfNull(payload);
         await using var client = new ServiceBusClient(
-            "OrderMessageTest.servicebus.windows.net",
+            "eshopmessagebus.servicebus.windows.net",
             new DefaultAzureCredential());
         await using var sender = client.CreateSender("orderreservationqueue");
 
