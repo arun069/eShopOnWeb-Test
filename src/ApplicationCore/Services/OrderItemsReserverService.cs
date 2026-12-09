@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Json;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Microsoft.eShopWeb.ApplicationCore.Services;
@@ -17,13 +14,13 @@ public class OrderItemsReserverService
         _httpClient = httpClient;
     }
 
-    public async Task ReserveItemsAsync(List<OrderModel> payload)
+    public async Task ReserveItemsAsync(OrderModelCosmos payload)
     {
         try
         {
             // Sends a POST request to the reservation endpoint
             HttpResponseMessage response =
-                await _httpClient.PostAsJsonAsync("api/ReserveOrder?code=CUgf4jE8ddK44e9KrD_ikX88Ds4mm9d4gPFM_-e6kRr4AzFugNBMJA==", payload);
+                await _httpClient.PostAsJsonAsync("/api/ReserveOrderCosmos?code=a0wX3EGzz22KaIUeHPYPgyJAdty56k46N7cXx1RG-akfAzFuOIjbKw==", payload);
 
 
             string responseBody = await response.Content.ReadAsStringAsync();
@@ -38,19 +35,19 @@ public class OrderItemsReserverService
             }
 
             // Throws an exception if the status code indicates failure (outside 200-299)
-            // response.EnsureSuccessStatusCode();
+            response.EnsureSuccessStatusCode();
 
             // Deserializes and returns the response content
             // return await response.Content.ReadFromJsonAsync<ReservationResponse>();
+
         }
         catch (Exception ex)
         {
 
-            //throw;
+            throw;
         }
-      
-    }
 
+    }
 }
 
 
@@ -65,6 +62,30 @@ public class OrderModel
     public int Quantity { get; set; }
     public decimal Price { get; set; }
     public DateTime Created { get; set; }
+}
+
+public class OrderModelCosmos
+{
+    public string id { get; set; }
+
+    public string userid { get; set; }
+
+    public string shippingAddress { get; set; }
+
+    public int orderid { get; set; }
+
+    public int itemid { get; set; }
+
+    public string itemname { get; set; }
+
+    public int quantity { get; set; }
+
+    public decimal price { get; set; }
+
+    public decimal totalprice { get; set; }
+
+    public string created { get; set; }
+
 }
 
 

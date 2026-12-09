@@ -22,26 +22,26 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddConsole();
-
-if (builder.Environment.IsDevelopment() || builder.Environment.EnvironmentName == "Docker"){
-    // Configure SQL Server (local)
-    Microsoft.eShopWeb.Infrastructure.Dependencies.ConfigureServices(builder.Configuration, builder.Services);
-}
-else{
-    // Configure SQL Server (prod)
-    var credential = new ChainedTokenCredential(new AzureDeveloperCliCredential(), new DefaultAzureCredential());
-    builder.Configuration.AddAzureKeyVault(new Uri(builder.Configuration["AZURE_KEY_VAULT_ENDPOINT"] ?? ""), credential);
-    builder.Services.AddDbContext<CatalogContext>(c =>
-    {
-        var connectionString = builder.Configuration[builder.Configuration["AZURE_SQL_CATALOG_CONNECTION_STRING_KEY"] ?? ""];
-        c.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure());
-    });
-    builder.Services.AddDbContext<AppIdentityDbContext>(options =>
-    {
-        var connectionString = builder.Configuration[builder.Configuration["AZURE_SQL_IDENTITY_CONNECTION_STRING_KEY"] ?? ""];
-        options.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure());
-    });
-}
+Microsoft.eShopWeb.Infrastructure.Dependencies.ConfigureServices(builder.Configuration, builder.Services);
+//if (builder.Environment.IsDevelopment() || builder.Environment.EnvironmentName == "Docker"){
+//    // Configure SQL Server (local)
+//    Microsoft.eShopWeb.Infrastructure.Dependencies.ConfigureServices(builder.Configuration, builder.Services);
+//}
+//else{
+//    // Configure SQL Server (prod)
+//    var credential = new ChainedTokenCredential(new AzureDeveloperCliCredential(), new DefaultAzureCredential());
+//    builder.Configuration.AddAzureKeyVault(new Uri(builder.Configuration["AZURE_KEY_VAULT_ENDPOINT"] ?? ""), credential);
+//    builder.Services.AddDbContext<CatalogContext>(c =>
+//    {
+//        var connectionString = builder.Configuration[builder.Configuration["AZURE_SQL_CATALOG_CONNECTION_STRING_KEY"] ?? ""];
+//        c.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure());
+//    });
+//    builder.Services.AddDbContext<AppIdentityDbContext>(options =>
+//    {
+//        var connectionString = builder.Configuration[builder.Configuration["AZURE_SQL_IDENTITY_CONNECTION_STRING_KEY"] ?? ""];
+//        options.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure());
+//    });
+//}
 
 builder.Services.AddCookieSettings();
 
@@ -109,7 +109,7 @@ builder.Services.AddScoped<HttpClient>(s => new HttpClient
 // Register the OrderItemsReserverService with its HttpClient configuration
 builder.Services.AddHttpClient<OrderItemsReserverService>(client =>
 {
-    client.BaseAddress = new Uri("https://orders-h7cccwdbfwdxbjg7.centralindia-01.azurewebsites.net");
+    client.BaseAddress = new Uri("https://eshopfuncappnew-b7ecanhyg0aqhuhq.centralindia-01.azurewebsites.net");
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 

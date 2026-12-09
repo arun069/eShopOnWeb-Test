@@ -74,12 +74,24 @@ public class OrderService : IOrderService
                 Created = order.OrderDate.DateTime
 
             };
-          await _orderItemsReserverWIthServiceBus.ReserveItemsAsync(oderItem);
+            var oderItemCosmos = new OrderModelCosmos()
+            {
+                userid = order.BuyerId,
+                shippingAddress = order.ShipToAddress.ToAddressString(),
+                orderid = order.Id,
+
+                itemid = basketItem.Id,
+                itemname = basketItem.ItemOrdered.ProductName,
+                quantity = basketItem.Units,
+                price = basketItem.UnitPrice,
+                totalprice = basketItem.UnitPrice * basketItem.Units,
+                created = order.OrderDate.ToString("o")
+
+            };
+            await _orderItemsReserverWIthServiceBus.ReserveItemsAsync(oderItem);
+
+            await _orderItemsReserverService.ReserveItemsAsync(oderItemCosmos);
+
         }
-
-        //await _orderItemsReserverService.ReserveItemsAsync(payload);
-
-
-
     }
 }
