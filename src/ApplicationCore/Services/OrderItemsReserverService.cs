@@ -18,9 +18,9 @@ public class OrderItemsReserverService
     {
         try
         {
-            // Sends a POST request to the reservation endpoint
+            // Sends a POST request to the reservation endpoint /api/ReserveOrderCosmos?code={YOUR CODE}
             HttpResponseMessage response =
-                await _httpClient.PostAsJsonAsync("/api/ReserveOrderCosmos?code=a0wX3EGzz22KaIUeHPYPgyJAdty56k46N7cXx1RG-akfAzFuOIjbKw==", payload);
+                await _httpClient.PostAsJsonAsync("your endpoint here", payload);
 
 
             string responseBody = await response.Content.ReadAsStringAsync();
