@@ -88,9 +88,12 @@ public class OrderService : IOrderService
                 created = order.OrderDate.ToString("o")
 
             };
-            await _orderItemsReserverWIthServiceBus.ReserveItemsAsync(oderItem);
 
-            await _orderItemsReserverService.ReserveItemsAsync(oderItemCosmos);
+
+             
+            var task1 = _orderItemsReserverWIthServiceBus.ReserveItemsAsync(oderItem);
+            var task2 = _orderItemsReserverService.ReserveItemsAsync(oderItemCosmos);
+            await Task.WhenAll(task1, task2);
 
         }
     }
